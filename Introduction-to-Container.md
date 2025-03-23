@@ -1,5 +1,8 @@
 Welcome to the docker-container wiki!
 
+Docker Best Practices: https://docs.docker.com/build/building/best-practices/
+
+
 # Docker Desktop Setup:
 
 Install docker:
