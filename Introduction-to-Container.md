@@ -123,6 +123,7 @@ docker compose up --build
 
 
 **Dockers multi-stage builds advantages:**
+
 Separation of Concerns: By separating the source code and the compiled application, you maintain a clear distinction between the build environment and the runtime environment. This separation helps in managing dependencies and build artifacts more effectively.
 
 Efficiency: The build stage can be optimized with caching, and only the necessary files are copied to the final image, reducing the image size and improving security by excluding unnecessary files.
