@@ -70,6 +70,8 @@ Inspect the volume to get detailed information, including the mount point:
 docker volume inspect <volume_name>
 Replace <volume_name> with the name of your volume.
 
+ remove it with docker volume rm multi-container-app_database
+
 Look for the Mountpoint field in the output. This field shows the path on the host where the volume data is stored. For example:
 
 [
@@ -85,6 +87,45 @@ Look for the Mountpoint field in the output. This field shows the path on the ho
 ]
 In this example, the Mountpoint is /var/lib/docker/volumes/my-volume/_data.
 
+Copy Files from Container to local:
+Identify the Container: First, you need to know the name or ID of the container from which you want to copy files. You can list all running containers with:
+
+docker ps
+If the container is not running, you can list all containers (including stopped ones) with:
+
+docker ps -a
+Copy Files from the Container: Use the docker cp command to copy files from the container to your Windows filesystem. The syntax is:
+
+docker cp <container_id>:<source_path_in_container> <destination_path_on_host>
+For example, to copy a file named app.log from the /var/logs directory in a container to C:\Users\YourUsername\Documents on your Windows machine, you would run:
+
+docker cp <container_id>:/var/logs/app.log C:\Users\YourUsername\Documents
+
+# Access your local folder from a container:
+Using bind mounts:
+
+todo-app:
+    # ...
+    volumes:
+      - ./app:/usr/src/app
+      - /usr/src/app/node_modules
+    
+
+The volumes element tells Compose to mount the local folder ./app to /usr/src/app in the container for the todo-app service. This particular bind mount overwrites the static contents of the /usr/src/app directory in the container and creates what is known as a development container. The second instruction, /usr/src/app/node_modules, prevents the bind mount from overwriting the container's node_modules directory to preserve the packages installed in the container.
+
+TODO: Test it?
+
+
+# Containerize your application:
+docker init
+--Creates .dockerignore, compose.yaml,Dockerfile and README.Docker.MD files
+docker compose up --build
+
+
+Dockers multi-stage builds advantages:
+Separation of Concerns: By separating the source code and the compiled application, you maintain a clear distinction between the build environment and the runtime environment. This separation helps in managing dependencies and build artifacts more effectively.
+Efficiency: The build stage can be optimized with caching, and only the necessary files are copied to the final image, reducing the image size and improving security by excluding unnecessary files.
+Modularity: Using different directories allows for more modular and maintainable Dockerfiles, where each stage has a specific role and set of responsibilities.
 
 
 
